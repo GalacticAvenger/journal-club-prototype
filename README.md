@@ -7,25 +7,16 @@
 ## Learnings
 
 ### Wan Paper
-- Wan is a fully open-source video generation suite built on **diffusion transformers (DiT)**. The key architectural insight is that the same transformer-based diffusion approach that revolutionized image generation (via models like Stable Diffusion 3) scales effectively to video when paired with a temporal-aware VAE and massive training data.
-- They release two model sizes: **1.3B** (runs on consumer GPUs with ~8GB VRAM) and **14B** (SOTA quality). The fact that a 1.3B model can produce reasonable videos is impressive and makes the technology accessible -- this is a deliberate design choice, not just a byproduct.
-- The paper provides evidence for **scaling laws in video generation**: more parameters + more data = predictably better output. This mirrors findings in LLMs (Chinchilla scaling laws) and suggests video generation is on a similar trajectory.
-- The 14B model reportedly outperforms commercial solutions, which is significant for the open-source ecosystem. Full weight release (not just an API) enables downstream research like Ovi.
+- Wan is a open source video generation tool suite that uses diffusion transformers. the main insight is that the same transformer diffusion models used for image generation also works for video when u use temporal aware VAE and have a lot of training data.
+- There's two models where the less powerful runs on consumer GPUs and the other uses SOTA quality but even the 1.3B model which uses consumer GPUs can create really good videos. 
+- This helps prove the scaling laws in video generation where more parameters and more data helps create more predictable output which miorrors what people saw with LLms with Chinchilla's scaloing law. 
+- The SOTA model that is 14B is way better than commercial solutions and is even open source.
 
 ### Ovi Paper
-- Ovi tackles a harder problem than Wan: **synchronized audio-video generation**. Generating video alone is hard; generating audio that is temporally aligned with the video (lip sync, sound effects matching actions, contextual music) is significantly harder.
-- The core architectural idea is **twin backbones with cross-modal fusion**:
-  - A ~5B visual backbone (built on Wan 2.2 5B)
-  - A ~5B audio backbone that **mirrors** the visual architecture -- same transformer structure, different modality
-  - A ~1B fusion branch that uses **cross-attention** to synchronize the two
-- The mirroring design is elegant: by making the audio backbone structurally identical to the video backbone, cross-modal fusion becomes more natural because features at corresponding layers have compatible representations.
-- **Data-driven lip sync** is a notable choice. Rather than using explicit facial landmark detection (which is brittle and adds pipeline complexity), Ovi learns lip synchronization implicitly from data. This is more flexible and handles edge cases better.
-- The model supports **multi-speaker dialogue**, which requires the fusion branch to handle multiple simultaneous audio-visual correspondences -- a harder version of the synchronization problem.
-
-### Cross-Cutting Insights
-- Both papers demonstrate the power of **building on open-source foundations**. Ovi directly leverages Wan's pretrained weights, which would have been impossible without Wan's open release. This creates a virtuous cycle for the research community.
-- The trend toward **unified generative models** (one model handling multiple modalities/tasks) continues. Wan handles 8 different video tasks; Ovi extends to joint audio-video.
-- Consumer accessibility is a recurring theme -- the field is moving from "needs a datacenter" to "runs on your laptop," which democratizes both research and application development.
+- The Ovi paper is a lot more ambitious looking at synchronized audio video generation. Basically generating video alone is hard so generating audio that lines up is even tougher
+- The architecture relies on the twin backbones with cross modal fusion. it has a 5B visual backbone and a 5B audio backbones that mirrors the visual architecture with the same transformer structure. There's also a 1B fusion branch that has cross attention to align the two.
+- This works because it makes them structurally the same so this becomes more natural becasuse at each layer there is compatible representations for both 
+- I also thought the way lip syncs work was cool and how it wa able to learn this pattern from large amounts of data which then worked for edge cases and made it very flexible.
 
 ## Prototype
 
